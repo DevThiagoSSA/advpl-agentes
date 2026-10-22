@@ -43,6 +43,14 @@ ORDER BY X3_ARQUIVO, X3_ORDEM
 (o sufixo `010` e da empresa 01; ajuste para a empresa testada)
 (confirmado, 10/2026)
 
+## `%` e `_` do usuario viram curinga no `LIKE`
+
+Busca montada com `LIKE '%' + valor + '%'` trata `%` e `_` digitados pelo
+usuario como curinga: `busca=%` ou `busca=_` lista a tabela inteira. Nao e
+injecao (a aspa ja foi escapada), mas a busca deixa de filtrar. Se a busca tiver
+de ser literal, escape esses caracteres (clausula `ESCAPE`) ou recuse-os.
+(confirmado, 10/2026, teste de API REST: busca=% listou todos os registros do cadastro)
+
 ## Portabilidade
 
 Evite `NOLOCK` e `ISNULL` (SQL Server); use `COALESCE`. Concatenacao com `+` e
