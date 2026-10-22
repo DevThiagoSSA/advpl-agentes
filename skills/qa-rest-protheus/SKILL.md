@@ -86,3 +86,10 @@ PY
 - API so de consulta (GET): pode rodar a vontade. Endpoint que grava (POST/PUT,
   ExecAuto): so com autorizacao explicita, numa base de teste, e com limpeza dos
   registros criados.
+- O reporter json do Newman grava a senha em texto puro no `ultimo.json`
+  (`environment.values`, `request.auth` e o header `Authorization: Basic` de cada
+  execucao); o `--reporter-htmlextra-skipSensitiveData` so vale para o HTML. O
+  `modelo/testar.sh` limpa esses campos depois do newman, sem perder o codigo de
+  saida; projeto com `testar.sh` antigo precisa da mesma limpeza. Nao guarde
+  copia do `ultimo.json` sem limpar.
+  (confirmado, 10/2026, senha em todas as execucoes do relatorio antes da limpeza)

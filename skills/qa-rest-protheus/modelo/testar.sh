@@ -40,4 +40,20 @@ newman run "$DIR/${NOME}.postman_collection.json" \
 	--reporter-htmlextra-title "${NOME} - testes $quando" \
 	--reporter-htmlextra-skipSensitiveData \
 	--reporter-json-export "$DIR/relatorios/ultimo.json" \
-	"$@"
+	"$@" || resultado=$?
+
+# O reporter json grava a senha em texto puro (o skipSensitiveData so vale para o htmlextra):
+# tira a senha do environment e o auth e o header Authorization de cada request.
+[ -f "$DIR/relatorios/ultimo.json" ] && node -e '
+const fs = require("fs");
+const arq = process.argv[1];
+const r = JSON.parse(fs.readFileSync(arq, "utf8"));
+for (const v of (r.environment && r.environment.values) || []) if (v.key === "senha") v.value = "***";
+for (const e of (r.run && r.run.executions) || []) {
+	delete e.request.auth;
+	e.request.header = (e.request.header || []).filter(h => String(h.key).toLowerCase() !== "authorization");
+}
+fs.writeFileSync(arq, JSON.stringify(r));
+' "$DIR/relatorios/ultimo.json"
+
+exit ${resultado:-0}
