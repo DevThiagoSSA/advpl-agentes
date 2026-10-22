@@ -75,6 +75,15 @@ partir da 20190705 (sem ele, usa o idioma do usuario). `PosSX5` nao aparece em
 nenhum fonte: nao use.
 (confirmado, 10/2026, `FwGetSX5("13", SF4->F4_CF)` em fonte padrao de NF-e e TDN)
 
+## Normalizar texto livre: `Upper(FwNoAccent(DecodeUTF8(x)))`
+
+Para comparar texto vindo de REST/usuario com cadastro, normalize os dois lados
+com `Upper(FwNoAccent(...))`; texto do REST pode precisar de `DecodeUTF8` antes
+(se nao devolver texto valido, use o original). Evite `NoAcento`: varios fontes
+padrao a declaram como `Static Function` local, e ela pode exigir conversao
+OEM/ANSI.
+(confirmado, 10/2026, `Upper(FwNoAccent(DecodeUTF8(cMunicipio)))` em API REST de cliente)
+
 ## Como confirmar se uma funcao existe
 
 `grep` nos fontes de outros projetos (ignorando os arquivos `_binary_*`). O
