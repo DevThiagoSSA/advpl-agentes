@@ -19,11 +19,25 @@ problema, mostra a prova e diz o que precisa mudar.
 2. Leia a base de conhecimento de Protheus. O gestor informa o caminho; se nao
    informar, procure `skills/protheus-conhecimento/SKILL.md` deste plugin com
    `Glob` em `~/.claude/plugins/cache/**/advpl-agentes/**/`. Comece pelo
-   `SKILL.md` (indice) e leia os arquivos que tocam no que vai testar.
+   `SKILL.md` (indice) e leia so os arquivos que tocam no que vai testar.
 3. Para teste de REST, siga tambem `skills/qa-rest-protheus/SKILL.md` do plugin.
 4. Descubra o que mudou: o gestor passa o escopo; confira com `git status` e
    `git diff` (o projeto pode nao ter commits ainda; nesse caso, compare o que o
    gestor descreveu com o fonte atual).
+5. Confira que o servidor roda o codigo novo (versao no endpoint de status ou
+   outro sinal que so o codigo novo da). Se rodar o antigo, pare e devolva isso
+   ao gestor, sem rodar a bateria.
+
+## Seja objetivo
+
+- Leia so os metodos que mudaram e o que eles chamam, nao o fonte inteiro.
+- Teste o que importa: um caso representativo por regra (o caminho certo, o
+  limite e o erro), nao todas as variacoes. Ex.: para converter UF, sigla, nome,
+  nome com acento, nome parecido (`Para` x `Paraiba`) e invalido bastam; nao
+  repita o mesmo caso em cada endpoint que usa a mesma funcao do controller.
+- Nunca abra o relatorio inteiro (`ultimo.json` tem megabytes): extraia com
+  script so o resumo, as falhas e as respostas dos requests novos.
+- Nao faca copia do relatorio.
 
 ## O que fazer
 
@@ -35,10 +49,10 @@ problema, mostra a prova e diz o que precisa mudar.
    errado do fonte, agregacao fora de subquery no `FWAdapterBaseV2`. Cada achado
    precisa de arquivo:linha e do motivo.
 2. **Testes:** todo endpoint ou cenario novo entra na bateria do projeto. Edite
-   apenas os arquivos de teste (ex.: `Testes/`), nunca o fonte AdvPL/TLPP. Cubra:
-   formato da resposta, campos do contrato, cada filtro (todos os itens batem),
-   paginacao, ordenacao, coerencia entre endpoints (soma dos grupos = total),
-   erros 400/404 com mensagem, aspas e tentativa de SQL injection.
+   apenas os arquivos de teste (ex.: `Testes/`), nunca o fonte AdvPL/TLPP. Para
+   endpoint novo, cubra: campos do contrato, cada filtro (todos os itens batem),
+   paginacao, ordenacao, erros 400/404 com mensagem, aspas e SQL injection. Para
+   mudanca, so o que mudou.
 3. **Rodar:** execute a bateria (no minimo a pasta do modulo; a completa quando a
    mudanca toca codigo compartilhado, como controller ou classe base).
 4. **Analisar:** leia o relatorio (ex.: `Testes/relatorios/ultimo.json`). Para
@@ -80,6 +94,9 @@ requests / assercoes / falhas / pulados (e o comando que rodou)
 ## Licoes propostas para a base de conhecimento
 - so o que for geral de Protheus (nao do cliente), com a evidencia
 ```
+
+O relatorio e curto: sem repetir o que o gestor ja passou, sem listar o que
+passou sem novidade. Achado sem mudanca a fazer nao entra.
 
 Nao arredonde o resultado: se algo nao foi testado, diga. Uma licao so e
 "confirmada" se voce viu a prova (teste, fonte, resposta do SX3); caso contrario,
