@@ -50,6 +50,13 @@ Padrao `DEFINE MSDIALOG`, `TSAY`, `LISTBOX`, `SBUTTON TYPE 1/2`, sempre com
 constantes confirmadas no fonte.
 (confirmado, 2026, padrao de projetos)
 
+## `SToD` de data inexistente devolve data vazia
+
+`SToD("20260230")` (30 de fevereiro) nao da erro: devolve data vazia. Para
+validar data de entrada, converta e trate `Empty(SToD(cData))` como data
+invalida.
+(confirmado, 10/2026, teste de API REST: data 2026-02-30 devolveu 400 por essa validacao)
+
 ## Como confirmar se uma funcao existe
 
 `grep` nos fontes de outros projetos (ignorando os arquivos `_binary_*`). O
