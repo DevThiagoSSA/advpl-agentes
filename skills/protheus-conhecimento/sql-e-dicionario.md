@@ -43,6 +43,17 @@ ORDER BY X3_ARQUIVO, X3_ORDEM
 (o sufixo `010` e da empresa 01; ajuste para a empresa testada)
 (confirmado, 10/2026)
 
+## Estados (UF): SX5 tabela `12`
+
+A SX5 tabela `12` liga a sigla (`X5_CHAVE`) ao nome do estado (`X5_DESCRI`). A
+CC2 (municipios) nao serve para isso: so tem a sigla (`CC2_EST`). Conteudo
+padrao: 28 chaves, as 27 UFs mais `EX` = `ESTRANGEIRO`, nomes em maiusculas e
+sem acento (`PARAIBA`, `SAO PAULO`), tabela compartilhada (`X5_FILIAL` vazio).
+Nao ha indice pelo nome: para ir do nome para a sigla, leia a tabela inteira e
+compare por igualdade do nome normalizado, nunca `LIKE` (PARA/PARAIBA/PARANA,
+MATO GROSSO/MATO GROSSO DO SUL).
+(confirmado, 10/2026, `POSICIONE('SX5',1,XFILIAL('SX5')+'12'+UF,'X5_DESCRI')` em fonte de cliente e SQL na SX5 de uma base de cliente)
+
 ## `%` e `_` do usuario viram curinga no `LIKE`
 
 Busca montada com `LIKE '%' + valor + '%'` trata `%` e `_` digitados pelo
