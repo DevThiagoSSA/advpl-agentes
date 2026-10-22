@@ -57,6 +57,14 @@ validar data de entrada, converta e trate `Empty(SToD(cData))` como data
 invalida.
 (confirmado, 10/2026, teste de API REST: data 2026-02-30 devolveu 400 por essa validacao)
 
+## `Val()` le o ponto como decimal: "1.000" vale 1
+
+`Val("1.000")` devolve 1, nao mil. Em parametro inteiro (pagina, quantidade,
+dias), o usuario brasileiro que escreve `1.000` recebe 1 sem aviso. Para
+inteiro, recuse o ponto (400); para decimal, documente que o separador e o
+ponto e que nao ha separador de milhar.
+(confirmado, 10/2026, teste de API REST: `1.000` e `1` deram o mesmo resultado num filtro de dias)
+
 ## Como confirmar se uma funcao existe
 
 `grep` nos fontes de outros projetos (ignorando os arquivos `_binary_*`). O
