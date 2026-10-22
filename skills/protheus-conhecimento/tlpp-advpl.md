@@ -1,0 +1,65 @@
+# AdvPL / TLPP - linguagem e framework
+
+## Comparacao de string com `==` e exata, inclusive no tamanho
+
+`==` compara conteudo e tamanho. Campo character de tamanho fixo guarda o valor
+com espacos a direita (`"Faturado  "`), entao `campo == "Faturado"` da `.F.`.
+Envolva o lado do campo em `AllTrim()` ao comparar com literal mais curto
+(`AllTrim(campo) == "Faturado"`), a menos que os dois lados tenham o mesmo
+tamanho confirmado (ex.: dois campos do mesmo tipo/tamanho).
+(confirmado, 09/2026, validacao de status que nunca disparava em tela de cliente)
+
+## Dado `Protected`/`Private` dentro de codeblock estoura em runtime
+
+Usar `::campo` protegido dentro de um codeblock que executa depois (callback de
+grid, `AddMarkColumns` etc.) da `"Invalid call to a PROTECTED data"`, mesmo com o
+codeblock definido dentro de um metodo da propria classe: o `::campo` vira envio
+de mensagem (`SELF:CAMPO`), nao acesso direto. Copie para uma `Local` no metodo
+e use a `Local` dentro do codeblock.
+(confirmado, 09/2026, callback de marcacao de `FWBrowse`)
+
+## Metodo `PRIVATE` chamado via codeblock em `FWMsgRun` quebra
+
+Evite essa combinacao: deixe o metodo publico ou chame fora do codeblock.
+(confirmado, 2026)
+
+## Transacao: `DisarmTransaction()` antes de `THROW`
+
+Dentro de `Begin Transaction`, chame `DisarmTransaction()` antes de lancar a
+excecao com `THROW`.
+(confirmado, 2026)
+
+## Varredura completa do alias de um grid: salve e restaure a posicao
+
+Funcao que faz `DbGoTop()` + loop de `DbSkip()` no alias de um `FWBrowse` (ex.:
+marcar/desmarcar todos) precisa de `aArea := (alias)->(FWGetArea())` antes e
+`FWRestArea(aArea)` depois. Sem isso o cursor do browse fica fora de sincronia:
+se a varredura termina no topo, a grade "volta" para la e parece repetir dados ou
+travar a selecao; se termina em `Eof()`, a grade pode parecer vazia. So parece
+funcionar quando o usuario ja estava na primeira linha.
+(confirmado, 09/2026, botao "marcar todos" de grid)
+
+## Cursor de browse: `MPSysOpenQuery` + `FWTemporaryTable`
+
+Padrao adotado para montar o alias de um browse a partir de query.
+(confirmado, 2026, padrao de projetos)
+
+## Telas de dialogo
+
+Padrao `DEFINE MSDIALOG`, `TSAY`, `LISTBOX`, `SBUTTON TYPE 1/2`, sempre com
+constantes confirmadas no fonte.
+(confirmado, 2026, padrao de projetos)
+
+## Como confirmar se uma funcao existe
+
+`grep` nos fontes de outros projetos (ignorando os arquivos `_binary_*`). O
+`.vscode/.advpl/_binary_functions.tlpp` de um projeto lista as funcoes binarias
+do RPO, mas nao as de framework: `ExistBlock` e `ExecBlock` nao aparecem la e
+existem.
+(confirmado, 10/2026)
+
+## Ponto de entrada
+
+`ExistBlock(cPE)` + `ExecBlock(cPE, .F., .F., aParam)`. Os parametros chegam no
+`PARAMIXB`; objeto JSON passado vai por referencia (o PE pode alterar direto).
+(confirmado, 10/2026, PEs de API REST)

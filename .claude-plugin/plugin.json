@@ -1,0 +1,9 @@
+{
+  "name": "advpl-agentes",
+  "version": "0.1.0",
+  "description": "Time de agentes para projetos Protheus (AdvPL/TLPP): QA que revisa e testa modulos com evidencia, analista que levanta o que o gestor da empresa precisa perguntar, e uma base de conhecimento de Protheus que cresce com o uso.",
+  "author": {
+    "name": "Thiago Sousa"
+  },
+  "keywords": ["protheus", "advpl", "tlpp", "totvs", "qa", "testes"]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "advpl-agentes",
+  "description": "Plugins para projetos Protheus (AdvPL/TLPP)",
+  "owner": {
+    "name": "Thiago Sousa"
+  },
+  "plugins": [
+    {
+      "name": "advpl-agentes",
+      "source": "./",
+      "description": "QA e analista para projetos Protheus, com base de conhecimento que cresce com o uso"
+    }
+  ]
+}
