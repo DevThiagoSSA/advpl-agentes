@@ -50,6 +50,14 @@ traducao segura, como nome do estado para sigla). Teste com o nome por extenso e
 com um codigo real seguido de digitos.
 (confirmado, 10/2026, teste de API REST: uf por extenso trouxe outro estado com status 200)
 
+## Medir o tamanho antes de escapar a aspa
+
+Compare o tamanho do valor com o campo **antes** de escapar `'` para `''`; so
+depois faca o `PadR` e o escape. `'ZZZZZ` (6 caracteres) cabe num campo C6, mas
+escapado ocupa 7: medir depois rejeita um valor valido, e cortar depois pode
+partir um par de aspas ao meio e quebrar o SQL.
+(confirmado, 10/2026, teste de API REST: codigo com aspa no tamanho exato do campo devolveu 200)
+
 ## Formato de resposta padrao TOTVS
 
 - Lista: `{ "items": [...], "hasNext": bool, "remainingRecords": n }`.
