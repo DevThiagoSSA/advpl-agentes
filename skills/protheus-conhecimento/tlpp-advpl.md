@@ -65,6 +65,16 @@ inteiro, recuse o ponto (400); para decimal, documente que o separador e o
 ponto e que nao ha separador de milhar.
 (confirmado, 10/2026, teste de API REST: `1.000` e `1` deram o mesmo resultado num filtro de dias)
 
+## `FWGetSX5`: ler tabela generica da SX5
+
+`FWGetSX5(cTabela[, cChave[, cIdioma]])` devolve um array de linhas
+`{filial, tabela, chave, descricao}` (ex.: `aRet[1][4]` = descricao); sem a
+chave, devolve a tabela inteira. E a forma documentada (cuida de filial e
+idioma). Exige LIB 20170511 ou mais nova; o parametro de idioma so existe a
+partir da 20190705 (sem ele, usa o idioma do usuario). `PosSX5` nao aparece em
+nenhum fonte: nao use.
+(confirmado, 10/2026, `FwGetSX5("13", SF4->F4_CF)` em fonte padrao de NF-e e TDN)
+
 ## Como confirmar se uma funcao existe
 
 `grep` nos fontes de outros projetos (ignorando os arquivos `_binary_*`). O
