@@ -35,9 +35,20 @@ UTF-8 correto. `SetOrder` aceita `DESC` e varias colunas.
 ## Parametro de query nunca direto no SQL
 
 Entrada de texto livre (ex.: vinda de IA/WhatsApp) passa por funcao que escapa
-aspas (`'` -> `''`), valida data/numero e limita tamanho (`TamSX3`). Teste com
-`D'AGUA` e com `' OR '1'='1`.
+aspas (`'` -> `''`), valida data/numero e valida o tamanho (`TamSX3`). Teste
+com `D'AGUA` e com `' OR '1'='1`.
 (confirmado, 10/2026)
+
+## Parametro maior que o campo: 400, nunca cortar
+
+Cortar o valor no tamanho do campo faz a consulta achar outro registro ou outro
+valor, e a API devolve 200 como se estivesse certo: `uf=Paraiba` cortado em 2
+letras vira `PA` e traz os cadastros do Para; `uf=Minas Gerais` vira `MI` e
+volta lista vazia. Valor maior que o `TamSX3` do campo nao existe na base:
+devolva 400 citando o parametro e o tamanho maximo (ou converta, quando houver
+traducao segura, como nome do estado para sigla). Teste com o nome por extenso e
+com um codigo real seguido de digitos.
+(confirmado, 10/2026, teste de API REST: uf por extenso trouxe outro estado com status 200)
 
 ## Formato de resposta padrao TOTVS
 
