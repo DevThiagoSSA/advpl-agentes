@@ -62,6 +62,17 @@ injecao (a aspa ja foi escapada), mas a busca deixa de filtrar. Se a busca tiver
 de ser literal, escape esses caracteres (clausula `ESCAPE`) ou recuse-os.
 (confirmado, 10/2026, teste de API REST: busca=% listou todos os registros do cadastro)
 
+## Tabela de movimento: limite por dias nao segura o tempo
+
+Em tabela de movimento grande (ex.: `SD3`, com dezenas de milhoes de linhas) o
+volume por periodo varia muito: o mesmo intervalo de 92 dias respondeu em menos
+de 1 s num trimestre e em 49 s noutro, e um ano de um unico produto foi de 0,2 s
+a mais de 120 s conforme o produto. Limitar a consulta pela quantidade de dias
+nao garante o tempo de resposta. Antes de prometer um limite, meca o volume por
+mes e por produto (`COUNT(*)` agrupado) e limite pelo volume, ou confirme que ha
+indice pela chave do filtro (data, produto).
+(confirmado, 10/2026, medicao em API REST sobre o SD3 de uma base de cliente)
+
 ## Portabilidade
 
 Evite `NOLOCK` e `ISNULL` (SQL Server); use `COALESCE`. Concatenacao com `+` e

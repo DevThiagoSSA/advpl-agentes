@@ -58,6 +58,25 @@ escapado ocupa 7: medir depois rejeita um valor valido, e cortar depois pode
 partir um par de aspas ao meio e quebrar o SQL.
 (confirmado, 10/2026, teste de API REST: codigo com aspa no tamanho exato do campo devolveu 200)
 
+## `getQueryRequest()`: nomes como vieram e chave com maiusculas
+
+`oRest:getQueryRequest()` devolve um `JsonObject`. `GetNames()` traz os nomes
+dos parametros exatamente como vieram na URL, e a busca por chave diferencia
+maiusculas: `jQuery['dataIni']` nao acha `dataini`. Um `&` sobrando no fim da
+URL nao cria chave vazia. Para recusar parametro que a rota nao conhece, compare
+`GetNames()` com os nomes lidos (caixa exata) e tolere os de paginacao (`page`,
+`pageSize`).
+(confirmado, 10/2026, teste de API REST: `busca` numa rota sem esse parametro e `dataini` no lugar de `dataIni` voltaram 400 pela comparacao com `GetNames()`; `?&` no fim da URL voltou 200)
+
+## Recusar parametro nao lido: ler tem que ser aplicar
+
+Quando a rota recusa com 400 o parametro que ela nao leu, "lido" vira sinonimo
+de "aceito". Parametro lido no topo do metodo e aplicado so num ramo (ex.: filtro
+de valor so na resposta agrupada) passa como aceito no outro ramo e e ignorado em
+silencio: 200 com o resultado sem o filtro. Leia cada parametro dentro do ramo
+onde ele e usado, para o outro ramo recusar.
+(confirmado, 10/2026, teste de API REST: `valorMinimo` lido sempre e aplicado so no agrupado; na lista voltou 200 com todos os registros, e o 400 de outro parametro listava `valorMinimo` entre os aceitos)
+
 ## Formato de resposta padrao TOTVS
 
 - Lista: `{ "items": [...], "hasNext": bool, "remainingRecords": n }`.

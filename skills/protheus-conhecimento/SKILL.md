@@ -15,6 +15,7 @@ antes de agir; nao precisa ler tudo.
 | `sql-e-dicionario.md` | SQL no Protheus, SX3, tamanho fixo de campo, bloqueio (`_MSBLQL`), como confirmar campo |
 | `rest-tlpp.md` | REST anotado do TLPP, `FWAdapterBaseV2`, formato de resposta TOTVS |
 | `modulos/faturamento.md` | rotinas e regras do Faturamento (SIGAFAT) |
+| `modulos/financeiro.md` | Financeiro (SIGAFIN): baixas no SE5, numerario, situacao de cobranca |
 | `licoes-pendentes.md` | hipoteses ainda nao confirmadas |
 
 ## Status de cada licao
