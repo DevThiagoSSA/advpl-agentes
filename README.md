@@ -18,9 +18,12 @@ Este repositorio e ao mesmo tempo o plugin e o "marketplace" (o catalogo de onde
 o Claude Code instala). No terminal:
 
 ```bash
-claude plugin marketplace add ~/Dev/sandbox/advpl-agentes
+claude plugin marketplace add DevThiagoSSA/advpl-agentes
 claude plugin install advpl-agentes@advpl-agentes
 ```
+
+Para mexer no plugin, clone o repositorio e registre o caminho local no lugar
+(`claude plugin marketplace add ~/caminho/do/clone`).
 
 Depois abra uma sessao nova (ou recarregue a janela do VS Code). Para conferir:
 
@@ -54,14 +57,12 @@ claude plugin update advpl-agentes@advpl-agentes
 ```
 
 e abra uma sessao nova. Para conferir a estrutura antes:
-`claude plugin validate ~/Dev/sandbox/advpl-agentes`.
+`claude plugin validate ~/caminho/do/clone`.
 
-## Compartilhar
+## Contribuir
 
-Suba este repositorio no GitHub (privado ou da empresa). Quem for usar roda
-`claude plugin marketplace add <usuario>/<repositorio>` e o mesmo `install`. Licao
-nova de qualquer pessoa entra por pull request, revisada antes de valer para
-todos.
+Licao nova de qualquer pessoa entra por pull request, revisada antes de valer
+para todos.
 
 ## Regras da base de conhecimento
 
