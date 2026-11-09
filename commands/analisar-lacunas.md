@@ -21,7 +21,16 @@ A base de conhecimento de Protheus deste plugin esta em
    - as regras de negocio que precisam ser validadas com o cliente;
    - o SQL a rodar, se houver.
    Pergunte quais propostas seguem. Nao implemente nada: quem implementa e o dev.
-4. Se o usuario aprovar propostas, registre a decisao onde o projeto guarda
+4. **Salvar a ultima analise.** Grave a analise do agente em
+   `.advpl-agentes/ultima-analise.md`, na raiz do projeto (crie a pasta se nao
+   existir), **sempre por cima**: o arquivo guarda so a ultima analise ou
+   revisao, nunca um arquivo novo por rodada. Comece com a data/hora, o modulo e
+   o foco pedido; depois a analise completa do agente (cobertura, propostas,
+   regras a validar, SQL). Vale tambem quando o pedido for so revisar uma
+   implementacao contra o que o analista apontou antes. Assim o usuario so pede
+   "veja a ultima analise" na sessao de desenvolvimento, sem copiar e colar. Se
+   a pasta nao estiver no `.gitignore` do projeto, avise o usuario.
+5. Se o usuario aprovar propostas, registre a decisao onde o projeto guarda
    decisoes (o `CLAUDE.md` do projeto diz onde).
-5. Licoes de Protheus propostas pelo analista: pergunte quais o usuario aprova e
+6. Licoes de Protheus propostas pelo analista: pergunte quais o usuario aprova e
    registre com `/advpl-agentes:registrar-licao`.

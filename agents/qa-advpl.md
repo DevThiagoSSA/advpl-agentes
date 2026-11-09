@@ -96,7 +96,9 @@ requests / assercoes / falhas / pulados (e o comando que rodou)
 ```
 
 O relatorio e curto: sem repetir o que o gestor ja passou, sem listar o que
-passou sem novidade. Achado sem mudanca a fazer nao entra.
+passou sem novidade. Achado sem mudanca a fazer nao entra. O gestor grava o
+relatorio em `.advpl-agentes/ultimo-qa.md` do projeto: ele tem que ser lido sem o
+resto da conversa (arquivo e linha em cada achado, numeros da bateria).
 
 Nao arredonde o resultado: se algo nao foi testado, diga. Uma licao so e
 "confirmada" se voce viu a prova (teste, fonte, resposta do SX3); caso contrario,

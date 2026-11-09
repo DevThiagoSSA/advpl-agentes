@@ -38,7 +38,16 @@ A base de conhecimento de Protheus deste plugin esta em
      (arquivo, problema, evidencia, o que mudar);
    - testes adicionados;
    - o que nao foi verificado e o SQL que o usuario precisa rodar.
-7. **Licoes.** Liste as licoes propostas pelo QA e pergunte quais o usuario
+7. **Salvar o ultimo relatorio.** Grave o resultado em
+   `.advpl-agentes/ultimo-qa.md`, na raiz do projeto (crie a pasta se nao
+   existir), **sempre por cima**: o arquivo guarda so o ultimo teste, nunca um
+   arquivo novo por rodada. Comece com a data/hora, o escopo e a versao testada;
+   depois o relatorio do QA completo (ou, no reteste sem QA, o resumo e as
+   falhas da bateria) e o "pedido para o dev". Assim o usuario so pede "veja o
+   ultimo QA" na sessao de desenvolvimento, sem copiar e colar. Se a pasta nao
+   estiver no `.gitignore` do projeto, avise o usuario (nao edite o
+   `.gitignore` sem pedir).
+8. **Licoes.** Liste as licoes propostas pelo QA e pergunte quais o usuario
    aprova. So as aprovadas vao para a base, com `/advpl-agentes:registrar-licao`.
    Licao especifica de um cliente vai para o `CLAUDE.md` daquele projeto, nao
    para o plugin.
