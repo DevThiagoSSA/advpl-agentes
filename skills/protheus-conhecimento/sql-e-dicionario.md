@@ -20,6 +20,13 @@ ou gravar. Nunca assuma zero a esquerda sem confirmar no fonte.
   (confirmado, 10/2026, SE4 com `E4_MSBLQL` vazio)
 - Nem toda tabela tem: o SBM (grupos de produto) padrao nao tem `BM_MSBLQL`.
   (confirmado, 10/2026, SX3 de uma base de cliente)
+- Veiculos (`DA3`) tambem nao tem `_MSBLQL`: o bloqueio e o `DA3_ATIVO`
+  (`1` = Sim, `2` = Nao, tela "Cam. Ativo"). Veiculo nao pode ser excluido, entao
+  cadastro errado ou duplicado e inativado, e a mesma placa pode estar em mais de
+  um veiculo. Indice 1 = `DA3_FILIAL + DA3_COD`, indice 3 = `DA3_FILIAL +
+  DA3_PLACA`; `C5_VEICULO` guarda o `DA3_COD`, nao a placa. Filtre ativos com
+  `DA3_ATIVO <> '2'`.
+  (confirmado, 11/2026, SX3 e cadastro de veiculos de uma base de cliente)
 
 ## Tamanhos que surpreendem
 
@@ -86,3 +93,51 @@ Arredonde as somas nas casas decimais do campo no SX3
 (`ROUND(SUM(campo), TamSX3('campo')[2])`), senao a resposta sai com sobra de
 ponto flutuante.
 (confirmado, 10/2026)
+
+## Consulta ad hoc em producao (SQL Server): `WITH (NOLOCK)` e pre-agregar
+
+A regra de portabilidade acima vale para o fonte. Para consulta que o usuario roda
+direto no banco de producao SQL Server, use `WITH (NOLOCK)` em toda tabela dos
+`SELECT` (nunca em `UPDATE` nem no backup) e troque subconsulta correlacionada
+por tabela pre-agregada (`GROUP BY` numa subquery ou CTE). A versao com
+subconsultas correlacionadas sobre `SD2` x `SD3` rodou quase 5 minutos e foi
+vitima de deadlock.
+(confirmado, 11/2026, consultas de venda x apontamento em base de cliente)
+
+## Gatilho com `X7_SEEK = N` usa o registro posicionado na sessao
+
+Gatilho cuja regra le outra tabela (ex.: `SA4->campo`) sem posicionar
+(`X7_SEEK = N`) pega o que estiver posicionado naquele momento: em geral o
+registro de outra transacao feita antes na mesma sessao. O valor parece aleatorio
+("quase sempre a mesma placa"). Ao investigar campo preenchido errado, liste os
+gatilhos do campo na SX7 e confira `X7_SEEK`/`X7_ALIAS`/`X7_CHAVE`.
+(confirmado, 11/2026, gatilho antigo preenchendo placa no cabecalho do pedido)
+
+## Desativar gatilho sem excluir: Condicao `.F.`
+
+No Configurador, coloque `.F.` na Condicao do gatilho, em cada empresa onde ele
+existe (a SX7 e por empresa: `SX7010`, `SX7020`...). Da para voltar sem recriar.
+(confirmado, 11/2026, testado em base de teste antes de producao)
+
+## `GetNewPar` com parametro existente e vazio devolve vazio
+
+O valor padrao de `GetNewPar("MV_X", padrao)` so vale quando o parametro **nao
+existe** na SX6. Parametro criado e vazio devolve vazio, e codigo que faz
+`&(GetNewPar(...))` quebra ou nao faz nada. Antes de ligar uma rotina padrao,
+confira os parametros que ela le e preencha os vazios.
+(confirmado, 11/2026, `MV_MODTAUT` vazio na transmissao automatica de NF-e)
+
+## `*_USERLGI` / `*_USERLGA` sao embaralhados
+
+Os campos de log de usuario (`F2_USERLGI` etc.) nao sao texto legivel. Leia com
+`FwLeUserLg`. Para saber quem fez um movimento de estoque, o `D3_USUARIO` ja vem
+em texto.
+(confirmado, 11/2026, `FwLeUserLg` em fonte de cliente)
+
+## Base de teste copiada da producao: contadores atrasados
+
+Numa base de teste copiada da producao, o contador de sequencia (`MV_DOCSEQ`)
+pode estar atras dos dados copiados: o proximo `NUMSEQ` ja existe e da chave
+duplicada; a transacao presa pode travar a `SB2` e exigir reiniciar o ambiente.
+Antes de testar movimentacao, compare o `MV_DOCSEQ` com o maior `D?_NUMSEQ`.
+(confirmado, 11/2026, apontamento de producao em base de teste)

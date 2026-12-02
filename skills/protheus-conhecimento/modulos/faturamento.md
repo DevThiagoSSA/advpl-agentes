@@ -37,3 +37,35 @@ Vendedor do documento = o principal (`C5_VEND1` / `F2_VEND1`).
 - Soma dos agrupamentos (por cliente, produto, dia...) = total do periodo.
 - Quantidade de notas da lista = quantidade do resumo, com o mesmo filtro.
 (confirmado, 10/2026, como teste automatizado)
+
+## Contrato de parceria (FATA400): `ADA` / `ADB`
+
+- `ADA` = cabecalho do contrato, `ADB` = itens (`ADB_QUANT`, `ADB_QTDEMP` =
+  quantidade ja entregue, `ADB_PEDCOB` = pedido de cobranca do contrato).
+- O pedido so puxa contrato com status `B` ou `C` (`Ft400BCtr`); `D` = todo
+  entregue. Com o contrato informado a mao no item, o MATA410 trava o item.
+- `FT400GRV` e o PE da gravacao do contrato.
+- Faturamento do contrato inteiro (entrega futura) sai numa nota so, com
+  quantidade redonda igual a do contrato, e nao movimenta estoque: separe com
+  `F4_ESTOQUE <> 'N'` quando contar vendas que deveriam ter producao.
+(confirmado, 11/2026, fontes de cliente + consultas numa base de cliente)
+
+## PEs do faturamento: quem pode barrar o que
+
+- `M410STTS` roda depois de gravar o pedido; e onde fonte proprio costuma gerar a
+  nota na hora (`MaPvlNfs`). Ao gerar a nota ali, veja a licao de posicionamento
+  em `tlpp-advpl.md`.
+- `M460MARK`: retorno `.F.` impede o processamento do Documento de Saida
+  (`Ma460Proc` do mata461).
+- `MT410TOK`: validacao do pedido (TudoOk); bom lugar para barrar pedido sem o
+  que a nota vai precisar.
+(confirmado, 11/2026, fontes padrao e PEs de cliente)
+
+## CFOP: o padrao troca o 1o digito; codigo proprio que copia `F4_CF` nao
+
+Nos fluxos padrao (`MaFisCFO`), o primeiro digito do `F4_CF` e trocado conforme a
+UF (5xxx/6xxx), entao 5101 e 6101 na TES dao o mesmo resultado. Fonte proprio que
+grava `C6_CF := SF4->F4_CF` direto copia o CFOP cru: ali uma alteracao do `F4_CF`
+na TES muda o CFOP da nota e a SEFAZ rejeita (521). Se o CFOP mudou "do nada",
+pergunte antes se alguem alterou a TES e procure no fonte quem grava `C6_CF`.
+(confirmado, 11/2026, rejeicao 521 apos alteracao de TES numa base de cliente)

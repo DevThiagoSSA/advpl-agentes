@@ -43,3 +43,23 @@ Como aplicar: nao usar o `E5_ORIGEM` para saber qual operacao fez a baixa
 (manual, retorno CNAB...), so qual menu foi usado.
 (confirmado, 10/2026, rotina propria de baixa por ExecAuto gravando o proprio
 nome; FINR190 compara com `'FINA100 '`)
+
+## Banco da baixa a pagar: `E2_BCOPAG`, nao `E2_PORTADO`
+
+O banco/caixa da propria empresa por onde o titulo a pagar foi baixado fica em
+`SE2.E2_BCOPAG` (gravado por FINA080/090/091/300/190). O `E2_PORTADO` nao recebe o
+banco da baixa manual. Agencia e conta da baixa so existem no movimento
+(`SE5`/`FK5`).
+(confirmado, 10/2026, fontes padrao 12.1.2410)
+
+## Smart View do financeiro: limites que levam a voltar o relatorio antigo
+
+- Os objetos podem vir so com "Visao de Dados" e "Tabela Dinamica" (sem
+  relatorio impresso): o usuario so consegue exportar planilha.
+- O filtro (+ Regra) lista apenas campos de tabela do schema do objeto
+  (`aliasToSchema`). Propriedades calculadas (`finAddProperty`, ex.: razao
+  social, CNPJ) aparecem como coluna mas nao filtram.
+- A Personalizacao de Campos (`APCFG770`) inclui campo de tabela no objeto, mas o
+  campo confirmado nao pode ser removido depois.
+- Saida comum: trazer o TReport antigo como User Function (ver `tlpp-advpl.md`).
+(confirmado, 10/2026, FINSV010/FINSV027 e fontes padrao 2410)

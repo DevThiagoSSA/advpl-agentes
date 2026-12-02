@@ -31,3 +31,12 @@ codificado duas vezes vira `Ã§`, `Ã£`. Teste automatizado deve procurar esse
 dois padroes em toda resposta.
 (confirmado, 10/2026, listas do `FWAdapterBaseV2` sairam em UTF-8 correto;
 detalhes montados a mao ainda sem teste com acento)
+
+## Busca que pula fonte Latin-1 em silencio
+
+Ferramenta de busca que trata arquivo nao-UTF-8 como binario (ex.: `ugrep -I`, que
+pode estar por tras de um `grep` com alias ou funcao de shell) **pula os fontes
+Latin-1 com acento sem avisar**. `LC_ALL=C` nao resolve. Antes de dizer que uma
+funcao ou mensagem "nao existe no projeto", repita a busca com o grep do sistema
+(`command grep -rn`) ou com a ferramenta Grep.
+(confirmado, 11/2026, mensagem e User Function em fontes Latin-1 dadas como inexistentes)

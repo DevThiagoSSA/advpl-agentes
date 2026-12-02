@@ -10,12 +10,15 @@ antes de agir; nao precisa ler tudo.
 
 | Arquivo | Assunto |
 | --- | --- |
-| `tlpp-advpl.md` | linguagem e framework: comparacao de string, classes, codeblocks, transacao, grid/browse, telas |
+| `tlpp-advpl.md` | linguagem e framework: comparacao de string, classes, codeblocks, transacao, grid/browse, telas, posicionamento, ExecAuto, NoRound, TLPP x AdvPL |
 | `encoding.md` | encoding dos fontes (Latin-1 x UTF-8) e como editar sem corromper |
-| `sql-e-dicionario.md` | SQL no Protheus, SX3, tamanho fixo de campo, bloqueio (`_MSBLQL`), como confirmar campo |
+| `sql-e-dicionario.md` | SQL no Protheus, SX3, tamanho fixo de campo, bloqueio (`_MSBLQL`), gatilhos SX7, parametros SX6, como confirmar campo |
 | `rest-tlpp.md` | REST anotado do TLPP, `FWAdapterBaseV2`, formato de resposta TOTVS |
 | `modulos/faturamento.md` | rotinas e regras do Faturamento (SIGAFAT) |
-| `modulos/financeiro.md` | Financeiro (SIGAFIN): baixas no SE5, numerario, situacao de cobranca |
+| `modulos/financeiro.md` | Financeiro (SIGAFIN): baixas no SE5/SE2, situacao de cobranca, Smart View |
+| `modulos/fiscal-nfe.md` | NF-e: TSS (SPED050/054), transmissao por fonte, chave, rejeicoes, Schedule |
+| `modulos/estoque.md` | Estoque/PCP: OP, apontamento (MATA250), fechamento (`MV_ULMES`) |
+| `ambiente.md` | RPO custom, patch, Inspetor de Objetos, subida, WebAgent, License Server |
 | `licoes-pendentes.md` | hipoteses ainda nao confirmadas |
 
 ## Status de cada licao
